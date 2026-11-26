@@ -975,7 +975,7 @@ jira-mirror
     on exisiting
     <span class="hl hl-b">Jira DC board</span>.
     Should be <span class="hl hl-c">self consistent</span>.
-    Use <span class="hl hl-d">React, Vite and pnpm</span>.
+    Use <span class="hl hl-d">React and Vite</span>.
   </div>
 </div>
 
@@ -993,7 +993,7 @@ jira-mirror
     <div><span class="dot dot-b" /> <b>IV. No Secrets in the Bundle</b>: CI fails on secrets in <code>dist/</code></div>
     <div><span class="dot dot-c" /> <b>V. Build-Time Snapshot Pipeline</b>: deterministic, fetch ≠ render</div>
     <div class="font-semibold mt-3 mb-1">Stack &amp; quality gates</div>
-    <div><span class="dot dot-d" /> TypeScript, React, Vite, ESM · <span class="text-red-400 font-semibold">pnpm: missing!</span></div>
+    <div><span class="dot dot-d" /> TypeScript, React, Vite, ESM</div>
     <div><span class="dot dot-none" /> <code>tsc --noEmit</code>, ESLint, <code>vite build</code>, secret scan on every PR</div>
   </div>
 </div>
@@ -1002,7 +1002,7 @@ jira-mirror
 
 <div v-click class="mt-5 text-center opacity-80">
 
-The agent filled the gaps on its own (e.g. strict TypeScript), and dropped pnpm. **Step 0: read it.**
+The agent filled the gaps on its own: strict TypeScript, a secret scan, quality gates. **Step 0: read it.**
 
 </div>
 
@@ -1206,7 +1206,7 @@ The plan is gated by the constitution: any violation must be justified in writin
 <!--
 Source: jira-mirror/specs/001-kanban-scaffold/ — plan.md (192 lines), research.md (221), data-model.md (170), quickstart.md (172), contracts/snapshot.schema.json.
 Complexity Tracking table is empty: no violations to justify.
-pnpm shows up in quickstart.md (pnpm create vite, pnpm install), even though the constitution never mentioned it.
+quickstart.md uses pnpm (pnpm create vite, pnpm install).
 -->
 
 ---
@@ -1561,7 +1561,7 @@ Other examples: `bug`, `assess`, Jira, post-implementation code review
 <div>
 
 **Real example:** [Explicit Task Dependencies](https://github.com/Quratulain-bilal/spec-kit-preset-explicit-task-dependencies)<br>
-<span class="opacity-70">Teaches `/speckit.tasks` to declare dependencies, so agents know what can run in parallel</span>
+<span class="opacity-70">Makes `/speckit.tasks` declare dependencies between tasks</span>
 
 ```bash
 specify preset add --from https://github.com/Quratulain-bilal/\
@@ -1573,12 +1573,8 @@ spec-kit-preset-explicit-task-dependencies/archive/refs/tags/v1.0.0.zip
 ```yaml
 provides:
   templates:
-    - type: template
-      name: tasks-template
-      replaces: tasks-template
-    - type: command
-      name: speckit.tasks
-      replaces: speckit.tasks
+    - { type: template, name: tasks-template, replaces: tasks-template }
+    - { type: command, name: speckit.tasks, replaces: speckit.tasks }
 ```
 
 </div>
@@ -1610,11 +1606,23 @@ Wave 2 (T001 done):
 
 <div class="mt-3 text-xs opacity-80">
 
-**Your own:** one project → copy a template into `.specify/templates/overrides/` · whole team → `preset.yml` + `specify preset add --dev ./my-preset`
+**Your own:** one project → `.specify/templates/overrides/` · whole team → your own `preset.yml`, `specify preset add --dev`
 <br>
-**More real presets:** `lean` (bundled, minimal prompts) · `claude-ask-questions` (clarify via Claude Code's question picker) · `db-standards` · `a11y-governance`
+**More real presets:** `lean` (bundled, minimal prompts) · `claude-ask-questions` (Claude Code question picker) · `db-standards` · `a11y-governance`
 
 </div>
+
+<style>
+/* dense slide: smaller code so both columns and the bottom strip fit */
+.slidev-layout {
+  --slidev-code-font-size: 10px;
+  --slidev-code-line-height: 15px;
+}
+.slidev-layout :deep(pre) {
+  margin-top: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+</style>
 
 <!--
 Resolution order, first match wins: project-local overrides → presets (by priority) → extensions → core defaults.
