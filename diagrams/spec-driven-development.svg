@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 650" width="1755" height="975" role="img" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+<title>Spec-driven development</title>
+<desc>Swimlane diagram with human, code, context and agent lanes across four phases: what, how, task and build. In each of the first three phases the human starts, the agent drafts a context artifact, and the human reviews it in a loop before moving on. In the build phase the agent executes tasks and produces the implementation. A chart below shows intent alignment rising step by step.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<style>
+.lane{font-size:14px;font-weight:600;fill:#2C2C2A;dominant-baseline:central}
+.lbl{font-size:13px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.lbl2{font-size:13px;font-weight:400;text-anchor:middle;dominant-baseline:central}
+.small{font-size:12px;fill:#5F5E5A;dominant-baseline:central}
+.div{stroke:#B4B2A9;stroke-width:.75;stroke-dasharray:4 4}
+.arr{stroke:#5F5E5A;stroke-width:1.5;fill:none}
+.dash{stroke-dasharray:5 4}
+.phase rect{fill:#185FA5}.phase text{fill:#fff;font-size:15px}
+.human rect{fill:#85B7EB;stroke:#185FA5;stroke-width:.75}.human text{fill:#042C53}
+.review rect{fill:#B5D4F4;stroke:#185FA5;stroke-width:.75}.review text{fill:#042C53}
+.code rect{fill:#F1EFE8;stroke:#5F5E5A;stroke-width:.75}.code text{fill:#2C2C2A}
+.ctx rect{fill:#E6F1FB;stroke:#85B7EB;stroke-width:.75}.ctx text{fill:#042C53}
+.agent rect{fill:#C0DD97;stroke:#3B6D11;stroke-width:.75}.agent text{fill:#173404}
+</style></defs>
+<text class="lane" x="30" y="110">Human</text>
+<text class="lane" x="30" y="220">Code</text>
+<text class="lane" x="30" y="330">Context</text>
+<text class="lane" x="30" y="440">Agent</text>
+<line class="div" x1="30" y1="68" x2="1140" y2="68"/>
+<line class="div" x1="30" y1="165" x2="1140" y2="165"/>
+<line class="div" x1="30" y1="275" x2="1140" y2="275"/>
+<line class="div" x1="30" y1="385" x2="1140" y2="385"/>
+<line class="div" x1="30" y1="495" x2="1140" y2="495"/>
+<g class="phase"><rect x="130" y="24" width="225" height="30" rx="4"/>
+<text class="lbl" x="242.5" y="40.5">What</text>
+</g>
+<g class="human"><rect x="130" y="78" width="100" height="64" rx="4"/>
+<text class="lbl" x="180.0" y="93">Specify /</text>
+<text class="lbl" x="180.0" y="110">propose /</text>
+<text class="lbl" x="180.0" y="127">requirements</text>
+</g>
+<g class="agent"><rect x="130" y="408" width="100" height="64" rx="4"/>
+<text class="lbl" x="180.0" y="431.5">Research and</text>
+<text class="lbl" x="180.0" y="448.5">draft feature</text>
+</g>
+<line class="arr" x1="180" y1="142" x2="180" y2="405" marker-end="url(#arrow)"/>
+<g class="review"><rect x="265" y="88" width="80" height="44" rx="4"/>
+<text class="lbl2" x="305.0" y="101.5">Review and</text>
+<text class="lbl2" x="305.0" y="118.5">feedback</text>
+</g>
+<g class="ctx"><rect x="260" y="298" width="90" height="64" rx="4"/>
+<text class="lbl" x="305.0" y="313">Feature and</text>
+<text class="lbl" x="305.0" y="330">acceptance</text>
+<text class="lbl" x="305.0" y="347">criteria</text>
+</g>
+<path class="arr" d="M230 440 Q300 440 300 365" marker-end="url(#arrow)"/>
+<path class="arr" d="M260 330 C225 330 225 110 262 110" marker-end="url(#arrow)"/>
+<path class="arr" d="M345 124 C392 124 392 330 353 330" marker-end="url(#arrow)"/>
+<line class="arr" x1="345" y1="104" x2="387" y2="104" marker-end="url(#arrow)"/>
+<path class="arr dash" d="M312 362 Q312 440 387 440" marker-end="url(#arrow)"/>
+<g class="phase"><rect x="390" y="24" width="225" height="30" rx="4"/>
+<text class="lbl" x="502.5" y="40.5">How</text>
+</g>
+<g class="human"><rect x="390" y="78" width="100" height="64" rx="4"/>
+<text class="lbl" x="440.0" y="110">Design / plan</text>
+</g>
+<g class="agent"><rect x="390" y="408" width="100" height="64" rx="4"/>
+<text class="lbl" x="440.0" y="431.5">Draft</text>
+<text class="lbl" x="440.0" y="448.5">architecture</text>
+</g>
+<line class="arr" x1="440" y1="142" x2="440" y2="405" marker-end="url(#arrow)"/>
+<g class="review"><rect x="525" y="88" width="80" height="44" rx="4"/>
+<text class="lbl2" x="565.0" y="101.5">Review and</text>
+<text class="lbl2" x="565.0" y="118.5">feedback</text>
+</g>
+<g class="ctx"><rect x="520" y="298" width="90" height="64" rx="4"/>
+<text class="lbl" x="565.0" y="313">Design,</text>
+<text class="lbl" x="565.0" y="330">schema,</text>
+<text class="lbl" x="565.0" y="347">tech stack</text>
+</g>
+<path class="arr" d="M490 440 Q560 440 560 365" marker-end="url(#arrow)"/>
+<path class="arr" d="M520 330 C485 330 485 110 522 110" marker-end="url(#arrow)"/>
+<path class="arr" d="M605 124 C652 124 652 330 613 330" marker-end="url(#arrow)"/>
+<line class="arr" x1="605" y1="104" x2="647" y2="104" marker-end="url(#arrow)"/>
+<path class="arr dash" d="M572 362 Q572 440 647 440" marker-end="url(#arrow)"/>
+<g class="phase"><rect x="650" y="24" width="225" height="30" rx="4"/>
+<text class="lbl" x="762.5" y="40.5">Task</text>
+</g>
+<g class="human"><rect x="650" y="78" width="100" height="64" rx="4"/>
+<text class="lbl" x="700.0" y="110">Task</text>
+</g>
+<g class="agent"><rect x="650" y="408" width="100" height="64" rx="4"/>
+<text class="lbl" x="700.0" y="431.5">Granular steps</text>
+<text class="lbl" x="700.0" y="448.5">with checks</text>
+</g>
+<line class="arr" x1="700" y1="142" x2="700" y2="405" marker-end="url(#arrow)"/>
+<g class="review"><rect x="785" y="88" width="80" height="44" rx="4"/>
+<text class="lbl2" x="825.0" y="101.5">Review and</text>
+<text class="lbl2" x="825.0" y="118.5">feedback</text>
+</g>
+<g class="ctx"><rect x="780" y="298" width="90" height="64" rx="4"/>
+<text class="lbl" x="825.0" y="321.5">Task / TODO</text>
+<text class="lbl" x="825.0" y="338.5">list</text>
+</g>
+<path class="arr" d="M750 440 Q820 440 820 365" marker-end="url(#arrow)"/>
+<path class="arr" d="M780 330 C745 330 745 110 782 110" marker-end="url(#arrow)"/>
+<path class="arr" d="M865 124 C912 124 912 330 873 330" marker-end="url(#arrow)"/>
+<line class="arr" x1="865" y1="104" x2="907" y2="104" marker-end="url(#arrow)"/>
+<path class="arr dash" d="M832 362 Q832 440 907 440" marker-end="url(#arrow)"/>
+<g class="phase"><rect x="910" y="24" width="225" height="30" rx="4"/>
+<text class="lbl" x="1022.5" y="40.5">Build</text>
+</g>
+<g class="human"><rect x="910" y="78" width="100" height="64" rx="4"/>
+<text class="lbl" x="960.0" y="110">Implement</text>
+</g>
+<g class="agent"><rect x="910" y="408" width="100" height="64" rx="4"/>
+<text class="lbl" x="960.0" y="440">Execute tasks</text>
+</g>
+<line class="arr" x1="960" y1="142" x2="960" y2="405" marker-end="url(#arrow)"/>
+<g class="code"><rect x="1025" y="188" width="120" height="64" rx="4"/>
+<text class="lbl" x="1085.0" y="220">Implementation</text>
+</g>
+<path class="arr" d="M1010 440 Q1085 440 1085 255" marker-end="url(#arrow)"/>
+<text class="small" x="30" y="520">Intent alignment</text>
+<line class="arr" x1="130" y1="620" x2="130" y2="535" marker-end="url(#arrow)"/>
+<line class="arr" x1="130" y1="620" x2="1140" y2="620" marker-end="url(#arrow)"/>
+<path d="M170 600 H360 V585 H560" fill="none" stroke="#E24B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 585 H700 V568 H830" fill="none" stroke="#EF9F27" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M830 568 H960 V550 H1130" fill="none" stroke="#639922" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

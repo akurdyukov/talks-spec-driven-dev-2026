@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 540" width="1360" height="1080" role="img" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <title>Vibe coding lifecycle</title>
+  <desc>Swimlane diagram with human, code and agent lanes. A single-line prompt leads to an assumed solution, then repeated cycles of iteration code, human review and agent fixes. A chart below shows intent-to-implementation deviation falling over the first iterations and then jumping up at iteration n.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .lane { font-size: 14px; font-weight: 600; fill: #2C2C2A; dominant-baseline: central; }
+      .lbl { font-size: 14px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+      .small { font-size: 12px; fill: #5F5E5A; dominant-baseline: central; }
+      .div { stroke: #B4B2A9; stroke-width: 0.75; stroke-dasharray: 4 4; }
+      .arr { stroke: #5F5E5A; stroke-width: 1.5; fill: none; }
+      .human rect { fill: #B5D4F4; stroke: #185FA5; stroke-width: 0.75; }
+      .human text { fill: #042C53; }
+      .code rect { fill: #F1EFE8; stroke: #5F5E5A; stroke-width: 0.75; }
+      .code text { fill: #2C2C2A; }
+      .agent rect { fill: #C0DD97; stroke: #3B6D11; stroke-width: 0.75; }
+      .agent text { fill: #173404; }
+    </style>
+  </defs>
+
+  <text class="lane" x="40" y="72">Human</text>
+  <text class="lane" x="40" y="192">Code</text>
+  <text class="lane" x="40" y="312">Agent</text>
+
+  <line class="div" x1="40" y1="132" x2="640" y2="132"/>
+  <line class="div" x1="40" y1="252" x2="640" y2="252"/>
+  <line class="div" x1="40" y1="372" x2="640" y2="372"/>
+
+  <g class="human">
+    <rect x="130" y="40" width="100" height="64" rx="4"/>
+    <text class="lbl" x="180" y="63">Single-line</text>
+    <text class="lbl" x="180" y="81">prompt</text>
+    <rect x="266" y="40" width="100" height="64" rx="4"/>
+    <text class="lbl" x="316" y="63">Review and</text>
+    <text class="lbl" x="316" y="81">feedback</text>
+    <rect x="402" y="40" width="100" height="64" rx="4"/>
+    <text class="lbl" x="452" y="63">Review and</text>
+    <text class="lbl" x="452" y="81">feedback</text>
+    <rect x="538" y="40" width="100" height="64" rx="4"/>
+    <text class="lbl" x="588" y="63">Review and</text>
+    <text class="lbl" x="588" y="81">feedback</text>
+  </g>
+
+  <g class="code">
+    <rect x="200" y="160" width="96" height="64" rx="4"/>
+    <text class="lbl" x="248" y="183">Iteration 1</text>
+    <text class="lbl" x="248" y="201">code</text>
+    <rect x="336" y="160" width="96" height="64" rx="4"/>
+    <text class="lbl" x="384" y="183">Iteration 2</text>
+    <text class="lbl" x="384" y="201">code</text>
+    <rect x="472" y="160" width="96" height="64" rx="4"/>
+    <text class="lbl" x="520" y="183">Iteration n</text>
+    <text class="lbl" x="520" y="201">code</text>
+  </g>
+
+  <g class="agent">
+    <rect x="130" y="280" width="100" height="64" rx="4"/>
+    <text class="lbl" x="180" y="294">Solution</text>
+    <text class="lbl" x="180" y="312">based on</text>
+    <text class="lbl" x="180" y="330">assumptions</text>
+    <rect x="266" y="280" width="100" height="64" rx="4"/>
+    <text class="lbl" x="316" y="303">Addresses</text>
+    <text class="lbl" x="316" y="321">feedback</text>
+    <rect x="402" y="280" width="100" height="64" rx="4"/>
+    <text class="lbl" x="452" y="303">Addresses</text>
+    <text class="lbl" x="452" y="321">feedback</text>
+    <rect x="538" y="280" width="100" height="64" rx="4"/>
+    <text class="lbl" x="588" y="303">Addresses</text>
+    <text class="lbl" x="588" y="321">feedback</text>
+  </g>
+
+  <line class="arr" x1="180" y1="104" x2="180" y2="277" marker-end="url(#arrow)"/>
+  <line class="arr" x1="316" y1="104" x2="316" y2="277" marker-end="url(#arrow)"/>
+  <line class="arr" x1="452" y1="104" x2="452" y2="277" marker-end="url(#arrow)"/>
+  <line class="arr" x1="588" y1="104" x2="588" y2="277" marker-end="url(#arrow)"/>
+
+  <line class="arr" x1="215" y1="280" x2="215" y2="227" marker-end="url(#arrow)"/>
+  <line class="arr" x1="281" y1="160" x2="281" y2="107" marker-end="url(#arrow)"/>
+  <line class="arr" x1="351" y1="280" x2="351" y2="227" marker-end="url(#arrow)"/>
+  <line class="arr" x1="417" y1="160" x2="417" y2="107" marker-end="url(#arrow)"/>
+  <line class="arr" x1="487" y1="280" x2="487" y2="227" marker-end="url(#arrow)"/>
+  <line class="arr" x1="553" y1="160" x2="553" y2="107" marker-end="url(#arrow)"/>
+
+  <text class="small" x="40" y="396">Intent-to-implementation deviation</text>
+  <line class="arr" x1="130" y1="500" x2="130" y2="412" marker-end="url(#arrow)"/>
+  <line class="arr" x1="130" y1="500" x2="640" y2="500" marker-end="url(#arrow)"/>
+  <path d="M160 440 H248" fill="none" stroke="#EF9F27" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M248 440 V462 H384 V484 H520" fill="none" stroke="#639922" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M520 484 V418 H620" fill="none" stroke="#E24B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="small" x="640" y="518" text-anchor="end">Iterations</text>
+</svg>
