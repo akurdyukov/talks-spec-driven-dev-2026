@@ -88,7 +88,55 @@ layout: intro
 layout: section
 ---
 
+<div class="vibes" aria-hidden="true">
+  <span
+    v-for="[emoji, x, y, delay, size] in [
+      ['😎', 8, 14, 0, 4], ['🎧', 84, 12, 1.2, 3.5], ['🌴', 6, 70, 0.6, 5], ['✨', 30, 8, 2, 2.5],
+      ['🤙', 90, 64, 0.3, 4], ['🍕', 70, 82, 1.6, 3], ['🔥', 20, 86, 2.4, 3], ['🚀', 62, 10, 0.9, 3.5],
+      ['☕', 46, 88, 1.9, 2.5], ['🎸', 92, 36, 2.7, 3], ['🦄', 14, 42, 1.4, 3], ['🌈', 76, 46, 0.5, 2.5],
+    ]"
+    :key="emoji"
+    class="vibe"
+    :style="{ left: x + '%', top: y + '%', animationDelay: delay + 's', fontSize: size + 'rem' }"
+  >{{ emoji }}</span>
+</div>
+
+<div class="relative z-10">
+
 # Vibe coding
+
+<div class="mt-2 text-2xl opacity-80">Just vibes. No specs. 🤙</div>
+
+</div>
+
+<style>
+.slidev-layout.section {
+  background: linear-gradient(160deg, #2b1055 0%, #7597de 45%, #ff7eb3 75%, #ffb86c 100%) !important;
+  color: white;
+  overflow: hidden;
+}
+.slidev-layout.section h1 {
+  color: white;
+  text-shadow: 0 4px 24px rgba(43, 16, 85, 0.6);
+}
+.vibes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.vibe {
+  position: absolute;
+  opacity: 0.85;
+  animation: vibe-float 4s ease-in-out infinite;
+}
+@keyframes vibe-float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vibe { animation: none; }
+}
+</style>
 
 ---
 
@@ -140,16 +188,132 @@ layoutClass: gap-8
 
 <img src="./diagrams/vibe-coding-lifecycle.svg" alt="Vibe coding lifecycle: deviation shrinks over iterations, then jumps at iteration n" class="h-full max-h-[440px] mx-auto bg-white rounded p-2" />
 
+---
+
+# Architecture is a mess
+
+<span class="opacity-60">Every prompt is solved locally; nobody designs the whole</span>
+
+<div grid="~ cols-[3fr_2fr] gap-8" class="mt-6">
+
+<div grid="~ cols-2 gap-4">
+
+<div class="rounded-lg border border-red-400/30 bg-red-400/10 p-4">
+  <carbon:copy class="text-2xl text-red-400" />
+  <div class="mt-2 font-semibold">Duplication</div>
+  <div class="text-sm opacity-75">The same logic written three times, slightly differently</div>
+</div>
+
+<div class="rounded-lg border border-red-400/30 bg-red-400/10 p-4">
+  <carbon:shuffle class="text-2xl text-red-400" />
+  <div class="mt-2 font-semibold">Inconsistent patterns</div>
+  <div class="text-sm opacity-75">Each feature with its own style, libraries and error handling</div>
+</div>
+
+<div class="rounded-lg border border-red-400/30 bg-red-400/10 p-4">
+  <carbon:tree-view-alt class="text-2xl text-red-400" />
+  <div class="mt-2 font-semibold">No boundaries</div>
+  <div class="text-sm opacity-75">UI talks to the database, everything depends on everything</div>
+</div>
+
+<div class="rounded-lg border border-red-400/30 bg-red-400/10 p-4">
+  <carbon:trash-can class="text-2xl text-red-400" />
+  <div class="mt-2 font-semibold">Dead code</div>
+  <div class="text-sm opacity-75">Abandoned attempts stay in the codebase</div>
+</div>
+
+</div>
+
+<div class="text-sm">
+
+**Why it happens**
+
+- The agent optimizes for *"make this prompt work"*
+- Architecture decisions are never written down
+- Each session rediscovers the codebase from scratch
+- Fixes patch symptoms instead of the design
+- Nobody, human or agent, holds the whole picture
+
+</div>
+
+</div>
+
+<div v-click class="mt-6 text-center text-lg opacity-80">The code works today; it can't be changed tomorrow</div>
+
 <!--
-Context rot: model quality degrades as context grows, even well within the context window limit.
-TODO: add a concrete war story.
+TODO: a concrete example from a vibe-coded project.
 -->
 
 ---
 layout: section
 ---
 
+<div class="specs" aria-hidden="true">
+  <div v-for="row in ['top', 'bottom']" :key="row" class="spec-row" :class="row">
+    <span v-for="emoji in ['📋', '📐', '📝', '✅', '🗂️', '📏', '🧭', '🔍', '📋', '📐', '📝', '✅']" class="spec-item">{{ emoji }}</span>
+  </div>
+  <div class="stamp">APPROVED ✓</div>
+</div>
+
+<div class="relative z-10">
+
 # Spec-Driven as remediation
+
+<div class="mt-2 text-2xl opacity-80">Fewer vibes. More specs. 📋</div>
+
+</div>
+
+<style>
+.slidev-layout.section {
+  background-color: #0b3a6f !important;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px) !important;
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px !important;
+  color: white;
+  overflow: hidden;
+}
+.slidev-layout.section h1 {
+  color: white;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: -0.02em;
+}
+.specs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.spec-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-evenly;
+  font-size: 2.25rem;
+}
+.spec-row.top { top: 7%; }
+.spec-row.bottom { bottom: 7%; }
+.spec-item {
+  opacity: 0.85;
+}
+.stamp {
+  position: absolute;
+  right: 7%;
+  top: 22%;
+  padding: 0.3rem 1rem;
+  border: 4px solid #4ade80;
+  border-radius: 6px;
+  color: #4ade80;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  transform: rotate(12deg);
+  opacity: 0.85;
+}
+</style>
 
 ---
 
@@ -388,9 +552,54 @@ brainstorming → git worktree → writing-plans → subagent-driven development
 layout: section
 ---
 
+<div class="speckit-bg" aria-hidden="true">
+  <span
+    v-for="[cmd, x, y] in [
+      ['/speckit.constitution', 4, 10], ['/speckit.specify', 62, 6], ['/speckit.clarify', 70, 30],
+      ['/speckit.plan', 6, 34], ['/speckit.tasks', 8, 66], ['/speckit.implement', 58, 72],
+      ['/speckit.converge', 30, 88], ['specify init', 74, 52], ['$ git checkout -b 001-feature', 22, 20],
+    ]"
+    :key="cmd"
+    class="cmd"
+    :style="{ left: x + '%', top: y + '%' }"
+  >{{ cmd }}</span>
+</div>
+
+<div class="relative z-10">
+
 # Spec Kit
 
-Introduction and overview
+<div class="mt-2 text-2xl opacity-80">Introduction and overview</div>
+
+</div>
+
+<style>
+.slidev-layout.section {
+  background-color: #0d1117 !important;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(63, 185, 80, 0.18), transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 24px 24px !important;
+  color: #e6edf3;
+  overflow: hidden;
+}
+.slidev-layout.section h1 {
+  color: white;
+}
+.speckit-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cmd {
+  position: absolute;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.1rem;
+  color: #3fb950;
+  opacity: 0.35;
+  white-space: nowrap;
+}
+</style>
 
 ---
 
@@ -471,8 +680,167 @@ Introduction and overview
 
 # Step 6: converge
 
-- Bring code and spec back in sync
-- TODO: what converge covers
+<span class="opacity-60">Check the code against the spec, then add what's missing as new tasks</span>
+
+<div grid="~ cols-[1fr_1fr] gap-8" class="mt-4 text-sm">
+
+<div>
+
+- Reads `spec.md`, `plan.md`, `tasks.md` and the constitution
+- Checks **every** requirement and task, even the ticked ones: *"completion claims are not evidence"*
+- Never touches code, spec or plan; it only **appends** a `Phase N: Convergence` section to `tasks.md`
+
+| Gap type | Meaning |
+| --- | --- |
+| `missing` | not built at all |
+| `partial` | built, but doesn't fully meet it |
+| `contradicts` | conflicts with spec or constitution |
+| `unrequested` | built, but nobody asked for it |
+
+</div>
+
+<div>
+
+**The loop**
+
+```text
+/speckit.implement → /speckit.converge
+        ↑                    │
+        └──── tasks added ───┘
+until: ✅ Converged
+```
+
+**Appended task, traced to its source**
+
+```md
+## Phase 7: Convergence
+- [ ] T042 Validate empty titles per FR-003 (partial)
+- [ ] T043 Remove CSV export per US2/AC1 (unrequested)
+```
+
+<div class="mt-2 opacity-70">Severity: constitution violations first, then CRITICAL → LOW</div>
+
+</div>
+
+</div>
+
+<!--
+Not a diff tool: no git, no history; it assesses the current state of the code against the artifacts.
+Each pass should find fewer items; repeat implement + converge until it reports "Converged".
+When converged, tasks.md is left byte-for-byte unchanged.
+-->
+
+---
+
+# Typical project structure
+
+<span class="opacity-60">Every step leaves a file behind: the spec lives next to the code</span>
+
+<div grid="~ cols-[1fr_1fr] gap-8" class="mt-4 text-sm">
+
+<div>
+
+**Project-wide**, set up by `specify init`
+
+```text
+my-project/
+├── .claude/skills/       agent commands
+├── .specify/
+│   ├── memory/
+│   │   └── constitution.md   ← step 0
+│   ├── templates/        spec, plan, tasks…
+│   │   └── overrides/    your one-off tweaks
+│   ├── scripts/          helper scripts
+│   ├── extensions/       e.g. git
+│   └── presets/
+├── specs/                one folder per feature
+└── src/                  your code   ← step 5
+```
+
+</div>
+
+<div>
+
+**Per feature**, one folder per branch
+
+```text
+specs/001-photo-albums/
+├── spec.md          ← 1 specify, 2 clarify
+├── checklists/      ← requirement checklists
+├── plan.md          ← 3 plan
+├── research.md      ← 3 plan: open questions
+├── data-model.md    ← 3 plan: entities
+├── contracts/       ← 3 plan: API contracts
+├── quickstart.md    ← 3 plan: how to verify
+└── tasks.md         ← 4 tasks, 6 converge
+```
+
+- All plain Markdown: reviewed in PRs like code
+- The next feature gets `specs/002-…`
+
+</div>
+
+</div>
+
+<!--
+The agent folder depends on the integration: .claude/ for Claude Code, .github/ for Copilot, .agents/ for others.
+Checklists come from the optional /speckit.checklist step; /speckit.analyze checks consistency across spec, plan and tasks.
+Feature folders are numbered: sequential (001-…) by default, timestamps if configured in the git extension.
+-->
+
+---
+
+# Copied, but not forked
+
+<span class="opacity-60">Spec Kit copies its files into your repo, and <code>specify</code> keeps them up to date</span>
+
+<div grid="~ cols-[1fr_1fr] gap-8" class="mt-4 text-sm">
+
+<div>
+
+```text
+.claude/skills/          ← managed: agent commands
+.specify/
+  scripts/               ← managed
+  templates/             ← managed
+  extensions/            ← managed
+  memory/constitution.md ← yours
+specs/001-feature/       ← yours
+  spec.md  plan.md  tasks.md
+```
+
+- Everything is plain files: read them, commit them, review them
+- **Managed** files are refreshed on upgrade
+- **Your** files are never touched: specs, plans, tasks, constitution, code
+
+</div>
+
+<div>
+
+```bash
+# 1. upgrade the CLI
+specify self upgrade
+
+# 2. refresh the project files
+specify integration upgrade claude
+specify extension update
+
+# what's installed, what changed?
+specify integration status
+```
+
+- Upgrades track a manifest of what was installed
+- If you edited a managed file, the upgrade **stops** instead of overwriting it, unless you pass `--force`
+- Want permanent changes? Use a **preset** or a **project-local override**, not edits to managed files
+
+</div>
+
+</div>
+
+<!--
+Fallback: `specify init --here --force --integration <agent>`, an escape hatch without the manifest checks.
+The `specs/` folder is excluded from template packages and is never modified by upgrades.
+-->
 
 ---
 layout: section
@@ -535,9 +903,59 @@ TODO: drift found and how it was resolved
 layout: section
 ---
 
+<div class="bricks" aria-hidden="true">
+  <div
+    v-for="[label, color, x, y, rot] in [
+      ['preset', '#f97316', 6, 12, -8], ['extension', '#3b82f6', 70, 8, 6], ['workflow', '#22c55e', 78, 70, -5],
+      ['override', '#eab308', 8, 72, 7], ['bundle', '#a855f7', 40, 84, -3], ['integration', '#ef4444', 80, 36, 10],
+      ['hook', '#06b6d4', 14, 42, -12], ['gate', '#ec4899', 36, 6, 4],
+    ]"
+    :key="label"
+    class="brick"
+    :style="{ left: x + '%', top: y + '%', backgroundColor: color, transform: `rotate(${rot}deg)` }"
+  >{{ label }}</div>
+</div>
+
+<div class="relative z-10">
+
 # Making it yours
 
-Adaptations, extensions, presets, workflows
+<div class="mt-2 text-2xl opacity-80">Adaptations, extensions, presets, workflows 🛠️</div>
+
+</div>
+
+<style>
+.slidev-layout.section {
+  background-color: #1e1b2e !important;
+  background-image: radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.16), transparent 60%) !important;
+  color: white;
+  overflow: hidden;
+}
+.slidev-layout.section h1 {
+  color: white;
+}
+.bricks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.brick {
+  position: absolute;
+  padding: 1.1rem 1.2rem 0.5rem;
+  border-radius: 6px;
+  color: white;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  font-size: 1rem;
+  opacity: 0.85;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.2), 0 6px 16px rgba(0, 0, 0, 0.35);
+  /* studs on top, like a toy building brick */
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.35) 5px, transparent 6px);
+  background-size: 26px 18px;
+  background-repeat: repeat-x;
+  background-position: 6px 0;
+}
+</style>
 
 ---
 
@@ -745,6 +1163,63 @@ steps:
 <!--
 Not to be confused with GitHub Actions workflows.
 Overlays let you change an installed workflow without forking it; slots are extension points.
+-->
+
+---
+
+# Others
+
+<span class="opacity-60">Off-toolkit skills and tools still matter: you don't have to fit everything into the toolkit's extension model</span>
+
+<div grid="~ cols-3 gap-4" class="mt-6">
+
+<div class="rounded-lg border border-primary/30 bg-primary/10 p-4">
+  <carbon:skill-level-advanced class="text-2xl text-primary" />
+  <div class="mt-2 font-semibold">Agent skills</div>
+  <div class="text-sm opacity-75">TDD, systematic debugging, code review: e.g. Superpowers next to Spec Kit</div>
+</div>
+
+<div class="rounded-lg border border-primary/30 bg-primary/10 p-4">
+  <carbon:plug class="text-2xl text-primary" />
+  <div class="mt-2 font-semibold">MCP servers</div>
+  <div class="text-sm opacity-75">Jira, docs, browser, database: real context during plan and implement</div>
+</div>
+
+<div class="rounded-lg border border-primary/30 bg-primary/10 p-4">
+  <carbon:document-tasks class="text-2xl text-primary" />
+  <div class="mt-2 font-semibold">Project instructions</div>
+  <div class="text-sm opacity-75"><code>CLAUDE.md</code> / <code>AGENTS.md</code>: conventions and commands for every session</div>
+</div>
+
+<div class="rounded-lg border border-primary/30 bg-primary/10 p-4">
+  <carbon:flash class="text-2xl text-primary" />
+  <div class="mt-2 font-semibold">Agent hooks</div>
+  <div class="text-sm opacity-75">Format and lint on every edit, block dangerous commands</div>
+</div>
+
+<div class="rounded-lg border border-primary/30 bg-primary/10 p-4">
+  <carbon:tool-kit class="text-2xl text-primary" />
+  <div class="mt-2 font-semibold">Plain dev tooling</div>
+  <div class="text-sm opacity-75">Tests, type checkers, linters, CI: the checks don't care who wrote the code</div>
+</div>
+
+<div class="rounded-lg border border-primary/30 bg-primary/10 p-4">
+  <carbon:user-multiple class="text-2xl text-primary" />
+  <div class="mt-2 font-semibold">Second opinion</div>
+  <div class="text-sm opacity-75">Another agent or a human reviews the spec, the plan and the PR</div>
+</div>
+
+</div>
+
+<div v-click class="mt-6 text-center text-lg opacity-80">
+
+`/speckit.implement` runs inside your agent: whatever the agent can use, the spec workflow can use
+
+</div>
+
+<!--
+The toolkit gives structure (spec → plan → tasks); the agent's own ecosystem does the heavy lifting.
+Write an extension only when you need it inside the toolkit's flow (hooks, gates, shared distribution).
 -->
 
 ---
