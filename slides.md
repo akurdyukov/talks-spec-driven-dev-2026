@@ -1,6 +1,5 @@
 ---
 theme: seriph
-background: /cover.jpg
 title: Spec-Driven Development
 info: |
   ## Spec-Driven Development
@@ -13,21 +12,88 @@ comark: true
 duration: 35min
 ---
 
+<div class="cover-art" aria-hidden="true">
+  <!-- left: vibe coding chaos -->
+  <div
+    v-for="[text, color, x, y, rot] in [
+      ['fix it', '#fde68a', 4, 8, -9], ['just vibes ✨', '#fbcfe8', 22, 4, 7], ['why is this broken??', '#bbf7d0', 8, 34, 5],
+      ['try again', '#fde68a', 30, 26, -6], ['works on my machine', '#bfdbfe', 2, 64, -4], ['TODO ???', '#fbcfe8', 26, 72, 10],
+      ['add login… again', '#bbf7d0', 14, 86, -8],
+    ]"
+    :key="text"
+    class="note"
+    :style="{ left: x + '%', top: y + '%', backgroundColor: color, transform: `rotate(${rot}deg)` }"
+  >{{ text }}</div>
+  <!-- right: a tidy spec on blueprint paper -->
+  <div class="spec-sheet">
+    <div class="opacity-90"># spec.md</div>
+    <div>## Requirements</div>
+    <div>- FR-001 The system SHALL …</div>
+    <div>- FR-002 The system SHALL …</div>
+    <div class="mt-2">#### Scenario</div>
+    <div>- WHEN … THEN …</div>
+    <div class="mt-2">- [x] T001  - [x] T002  - [ ] T003</div>
+  </div>
+</div>
+
+<div class="title-band">
+
 # Spec-Driven Development
 
 From vibe coding to specs that agents can follow
 
-<div class="mt-12 text-xl font-semibold">Alik Kurdyukov</div>
+<div class="mt-8 text-xl font-semibold">Alik Kurdyukov</div>
 <div class="text-sm opacity-75">CTO, Passware, UnitedTraders</div>
 
-<div class="abs-br m-4 text-xs opacity-60">
-  Photo: <a href="https://unsplash.com/photos/wall-covered-with-many-pinned-letters-and-notes-q8QjwXBYBso" target="_blank">Nhi Ly / Unsplash</a>
 </div>
 
 <style>
-/* the photo is light and busy: darken more than seriph's default overlay */
 .slidev-layout.cover {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url(/cover.jpg) !important;
+  /* chaos on the left, blueprint on the right */
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(100deg, #3b2a1e 0%, #3b2a1e 47%, #0b3a6f 53%, #0b3a6f 100%) !important;
+  color: white;
+  overflow: hidden;
+}
+.cover-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* hide the grid on the chaotic half */
+  background: linear-gradient(100deg, #3b2a1e 0%, #3b2a1e 47%, transparent 53%);
+}
+.note {
+  position: absolute;
+  padding: 0.6rem 0.9rem;
+  color: #3f3f46;
+  font-family: 'Comic Sans MS', 'Marker Felt', cursive;
+  font-size: 1rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  opacity: 0.8;
+}
+.spec-sheet {
+  position: absolute;
+  right: 5%;
+  top: 5%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: left;
+  color: #93c5fd;
+  opacity: 0.55;
+}
+.title-band {
+  position: relative;
+  z-index: 10;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  background: rgba(15, 15, 25, 0.72);
+  backdrop-filter: blur(3px);
+}
+.title-band h1 {
+  color: white;
 }
 </style>
 
@@ -43,7 +109,7 @@ layoutClass: gap-12
 # Agenda
 
 1. About me
-2. Vibe coding problem: context rot
+2. Vibe coding problems
 3. Spec-Driven as remediation
 4. Toolkits available
 5. Spec Kit introduction and overview

@@ -37,10 +37,7 @@ npm run export   # PDF export, needs playwright-chromium: npm i -D playwright-ch
 | --- | --- |
 | `slides.md` | The whole deck |
 | `diagrams/` | SVG diagrams used in the slides |
-| `public/cover.jpg` | Cover image |
 | `picture.jpg` | Speaker photo |
 | `netlify.toml`, `vercel.json` | Deploy configs for Netlify and Vercel (both build to `dist/`) |
 
-## Credits
-
-Cover photo by Nhi Ly on [Unsplash](https://unsplash.com/photos/wall-covered-with-many-pinned-letters-and-notes-q8QjwXBYBso).
+Slide backgrounds are drawn in CSS inside `slides.md`, so there are no extra image assets.
