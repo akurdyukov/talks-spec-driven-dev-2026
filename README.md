@@ -36,6 +36,7 @@ npm run export   # PDF export, needs playwright-chromium: npm i -D playwright-ch
 | Path | What it is |
 | --- | --- |
 | `slides.md` | The whole deck |
+| `global-bottom.vue` | Slide number shown on every slide |
 | `diagrams/` | SVG diagrams used in the slides |
 | `picture.jpg` | Speaker photo |
 | `netlify.toml`, `vercel.json` | Deploy configs for Netlify and Vercel (both build to `dist/`) |
