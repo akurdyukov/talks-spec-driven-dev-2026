@@ -117,7 +117,7 @@ layoutClass: gap-12
 3. Spec-Driven as remediation
 4. Toolkits available
 5. Spec Kit introduction and overview
-6. Spec Kit steps 0–6
+6. Spec Kit steps 0–7
 
 ::right::
 
@@ -675,15 +675,68 @@ layout: section
 
 # Spec Kit overview
 
-<div class="flex items-center justify-between gap-1 my-8">
-  <template v-for="(step, i) in ['constitution', 'specify', 'clarify', 'plan', 'tasks', 'implement', 'converge']" :key="step">
-    <carbon:arrow-right v-if="i > 0" class="shrink-0 opacity-50" />
-    <div class="flex-1 min-w-0 text-center rounded border border-primary/40 bg-primary/10 px-1 py-2">
-      <div class="text-2xl font-bold leading-none">{{ i }}</div>
-      <div class="text-xs mt-1 truncate">{{ step }}</div>
+<div class="flex items-center gap-2 my-6">
+  <!-- step 0: once per project -->
+  <div class="w-[17%] shrink-0">
+    <div class="text-[0.6rem] uppercase tracking-wider opacity-60 mb-1 text-center whitespace-nowrap">once per project</div>
+    <div class="chip"><div class="num">0</div><div class="name">constitution</div></div>
+  </div>
+  <carbon:arrow-right class="shrink-0 opacity-50" />
+  <!-- steps 1–7: a loop repeated for every feature -->
+  <div class="flex-1 min-w-0 rounded-xl border-2 border-dashed border-primary/50 p-3">
+    <div class="flex items-center gap-1 text-[0.6rem] uppercase tracking-wider opacity-60 mb-2">
+      <carbon:renew class="text-xs" /> for every feature · <span class="normal-case font-mono">specs/NNN-feature/</span>
     </div>
-  </template>
+    <div class="loop">
+      <!-- row 1, left to right -->
+      <div class="chip"><div class="num">1</div><div class="name">specify</div></div>
+      <carbon:arrow-right class="arrow" />
+      <div class="chip opt"><div class="num">2</div><div class="name">clarify</div><div class="tag">optional</div></div>
+      <carbon:arrow-right class="arrow" />
+      <div class="chip"><div class="num">3</div><div class="name">plan</div></div>
+      <carbon:arrow-right class="arrow" />
+      <div class="chip"><div class="num">4</div><div class="name">tasks</div></div>
+      <!-- turn: up on the left (back to specify), down on the right -->
+      <carbon:arrow-up class="arrow mx-auto" />
+      <div /><div /><div /><div /><div />
+      <carbon:arrow-down class="arrow mx-auto" />
+      <!-- row 2, right to left -->
+      <div class="chip next"><carbon:renew class="text-xl mx-auto" /><div class="name">next feature</div></div>
+      <carbon:arrow-left class="arrow" />
+      <div class="chip"><div class="num">7</div><div class="name">converge</div></div>
+      <carbon:arrow-left class="arrow" />
+      <div class="chip"><div class="num">6</div><div class="name">implement</div></div>
+      <carbon:arrow-left class="arrow" />
+      <div class="chip opt"><div class="num">5</div><div class="name">analyze</div><div class="tag">optional</div></div>
+    </div>
+  </div>
 </div>
+
+<style>
+.loop {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 0.25rem 0.4rem;
+}
+.chip {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 4.2rem;
+  padding: 0.4rem 0.3rem;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--slidev-theme-primary-rgb, 94 129 148) / 0.4);
+  background: rgb(var(--slidev-theme-primary-rgb, 94 129 148) / 0.1);
+}
+.chip .num { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.chip .name { font-size: 1.05rem; margin-top: 0.2rem; white-space: nowrap; }
+.chip .tag { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; }
+.chip.opt { border-style: dashed; background: transparent; opacity: 0.75; }
+.chip.next { border-style: dashed; background: transparent; opacity: 0.6; }
+.arrow { opacity: 0.5; }
+</style>
 
 - `specify` CLI bootstraps the project
 - Slash commands drive each step
@@ -716,7 +769,7 @@ layout: section
 
 # Step 2: clarify
 
-**Answer questions**
+**Answer questions** <span class="ml-2 px-2 py-0.5 rounded border border-dashed border-current text-xs uppercase tracking-wider opacity-70">optional</span>
 
 - The agent finds gaps and ambiguities in the spec
 - Asks targeted questions
@@ -740,7 +793,24 @@ layout: section
 
 ---
 
-# Step 5: implement
+# Step 5: analyze
+
+**Fix before you build** <span class="ml-2 px-2 py-0.5 rounded border border-dashed border-current text-xs uppercase tracking-wider opacity-70">optional</span>
+
+- Cross-checks `spec.md`, `plan.md` and `tasks.md` against each other and the constitution
+- Finds duplicates, ambiguities, gaps (requirements with no task) and contradictions
+- **Read-only**: a severity-graded report with coverage %, it never edits files
+- Constitution conflicts are always CRITICAL: resolve them before implementing
+
+<!--
+Six detection passes: duplication, ambiguity, underspecification, constitution alignment, coverage gaps, inconsistency.
+Up to 50 findings; offers remediation edits but only applies them after you approve.
+Analyze checks the documents before coding; converge (step 7) checks the code after.
+-->
+
+---
+
+# Step 6: implement
 
 - The agent works through `tasks.md`
 - Each task has its spec and plan as context
@@ -748,7 +818,7 @@ layout: section
 
 ---
 
-# Step 6: converge
+# Step 7: converge
 
 <span class="opacity-60">Check the code against the spec, then add what's missing as new tasks</span>
 
@@ -824,7 +894,7 @@ my-project/
 │   ├── extensions/       e.g. git
 │   └── presets/
 ├── specs/                one folder per feature
-└── src/                  your code   ← step 5
+└── src/                  your code   ← step 6
 ```
 
 </div>
@@ -842,7 +912,7 @@ specs/001-photo-albums/
 ├── data-model.md    ← 3 plan: entities
 ├── contracts/       ← 3 plan: API contracts
 ├── quickstart.md    ← 3 plan: how to verify
-└── tasks.md         ← 4 tasks, 6 converge
+└── tasks.md         ← 4 tasks, 7 converge
 ```
 
 - All plain Markdown: reviewed in PRs like code
@@ -1294,7 +1364,7 @@ Tests are included because the plan committed to Vitest + Playwright.
 
 <div v-click class="mt-5 text-center opacity-80">
 
-No surprises in the code: every file was already named in the plan. **Step 5: let it run, review the diff.**
+No surprises in the code: every file was already named in the plan. **Step 6: let it run, review the diff.**
 
 </div>
 
@@ -1341,7 +1411,7 @@ TODO: what went well, what needed intervention.
 
 <div v-click class="mt-5 text-center opacity-80">
 
-No gaps, so <code>tasks.md</code> stays byte-for-byte unchanged. Here one pass was enough. **Step 6: repeat until converged.**
+No gaps, so <code>tasks.md</code> stays byte-for-byte unchanged. Here one pass was enough. **Step 7: repeat until converged.**
 
 </div>
 
